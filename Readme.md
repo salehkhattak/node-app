@@ -75,7 +75,7 @@ docker-compose down
 
 ---
 
-## 🚀 DevOps & Cloud Deployment Roadmap
+## 🚀 DevOps & Cloud Deployment plan
 
 ### Phase 1: Kubernetes Deployment
 #### 1.1 Kubernetes Manifests
@@ -90,13 +90,11 @@ docker-compose down
 #### 3.2 ELK Stack / Grafana Loki
 #### 3.3 Application Performance Monitoring (APM)
 #### 3.4 Grafana Dashboards
----
 
 ### Phase 4: Advanced CI/CD Pipeline
 #### 4.1 Enhanced GitHub Actions Workflow
 #### 4.2 GitOps with ArgoCD
 
 ### Phase 5: Infrastructure as Code (IaC)
-
 #### 5.1 Terraform for AWS
 #### 5.2 Terraform for GCP
