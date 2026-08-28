@@ -1,100 +1,59 @@
-# 🚀 Simple Node App
-A minimal web application built using native **Node.js** HTTP modules, styled with elegant CSS, and configured for seamless containerization and CI/CD pipelines.
+# 🚀 Simple Node.js Application (Docker Container)
 
-## ✨ Features
-- **Zero External Dependencies**: Built entirely with Node.js built-in HTTP modules.
-- **Modern UI**: Beautiful landing page with responsive design, gradients, and interactive buttons.
-- **Dockerized**: Pre-configured `Dockerfile` (Alpine-based for lightweight footprint) and `docker-compose.yml` for easy deployment.
-- **CI/CD Pipeline**: GitHub Actions workflow that builds Docker images and performs health checks on every push.
+## 📋 Context & Purpose
+This application was created to serve as the core containerized microservice image (`salehktk005/simple-node-app:v1`) for the Week 3 Kubernetes task. 
+
+> ⚠️ **Deployment Error Resolution**:
+> Initially, there was no container image available for the Kubernetes deployment manifests, resulting in `ErrImageNeverPull` / `ImagePullBackOff` pod errors. 
+> To solve this:
+> 1. We built this custom Node.js application utilizing native HTTP modules with environment-driven port configuration.
+> 2. Implemented a `/health` endpoint for Kubernetes liveness & readiness probes.
+> 3. Packaged the app into a lightweight Docker image (`salehktk005/simple-node-app:v1`).
+> 4. Pushed the image to Docker Hub under `salehktk005/simple-node-app:v1` and loaded it into Minikube.
+
 ---
+
+## ✨ Application Features
+- **Zero External Dependencies**: Powered entirely by native Node.js `http` module.
+- **Dynamic Configuration**: Responds to `process.env.PORT`, `process.env.SERVICE_NAME`, `process.env.APP_ENV`, `process.env.BACKEND_URL`, and `process.env.API_KEY`.
+- **Health Checks**: Provides a dedicated `/health` route returning HTTP 200 JSON status for Kubernetes probes.
+- **Microservice Dashboard**: Renders a dark-themed, responsive Web UI displaying runtime environment details.
+
+---
+
 ## 📂 Project Structure
-```bash
-simple-node-app/
-├── .github/
-│   └── workflows/
-│       └── ci.yml          # GitHub Actions CI workflow
-├── .dockerignore           # Excluded files for Docker builds
-├── app.js                  # Main server entrypoint
-├── docker-compose.yml      # Docker Compose configuration
-├── dockerfile              # Docker production image config
-├── package.json            # Node project configuration
-└── README.md               # Project documentation (this file)
- 
+```text
+app/
+├── app.js               # Node.js server entrypoint
+├── dockerfile           # Lightweight Alpine Dockerfile
+├── docker-compose.yml   # Docker Compose definition
+├── package.json         # Package configuration
+└── Readme.md            # App documentation
 ```
----
-## 🚀 Getting Started
-### 📋 Prerequisites
-- **Node.js**: `v18.0.0` or higher (v20+ recommended).
-- **Docker & Docker Compose**: (required only for containerized deployment).
-### 1. Local Setup
-First, clone the repository and navigate to the project directory:
-```bash
-npm install
-```
-#### Start the application:
-Run the application server locally:
-```bash
-node app.js
-```
-The server will boot up and be accessible at: **[http://localhost:3000](http://localhost:3000)**.
-
----
-### 2. Running with Docker
-You can package and run the application inside a lightweight Alpine Docker container.
-#### Build the image:
-```bash
-docker build -t simple-node-app .
-```
-#### Spin up the container:
-```bash
-docker run -d -p 3000:3000 --name simple-node-container simple-node-app
-```
----
-### 3. Running with Docker Compose
-For automated service orchestration, run via Docker Compose:
-```bash
-docker-compose up -d
-```
-To stop the container:
-```bash
-docker-compose down
-```
----
-## � Notes
-- The server listens on port `3000` by default.
-- All routes serve the same HTML landing page (no routing logic implemented yet).
-- No external npm dependencies - uses Node.js built-in `http` module only.
-
-## 🔮 Future Enhancements
-
-### Core Application Features
-- Add proper routing and 404 error handling
-- Implement unit tests with Node.js test runner
-- Add environment variable support for dynamic port configuration
-- Expand CI/CD pipeline with automated testing
 
 ---
 
-## 🚀 DevOps & Cloud Deployment plan
+## 🛠️ Instructions to Build and Push to Docker Hub
 
-### Phase 1: Kubernetes Deployment
-#### 1.1 Kubernetes Manifests
-#### 1.2 Helm Chart 
-#### 1.3 Deploy to Kubernetes
+### 1. Build Docker Image
+```bash
+docker build -t salehktk005/simple-node-app:v1 .
+```
 
-### Phase 2: Cloud Deployment
-#### 2.1 AWS ECS/EKS Deployment
+### 2. Run Locally with Docker
+```bash
+docker run -d -p 3000:3000 -e PORT=3000 -e SERVICE_NAME=frontend --name node-app-test salehktk005/simple-node-app:v1
+```
 
-### Phase 3: Monitoring & Observability
-#### 3.1 Prometheus Metrics
-#### 3.2 ELK Stack / Grafana Loki
-#### 3.3 Application Performance Monitoring (APM)
-#### 3.4 Grafana Dashboards
+### 3. Push to Docker Hub
+```bash
+docker login
+docker push salehktk005/simple-node-app:v1
+```
 
-### Phase 4: Advanced CI/CD Pipeline
-#### 4.1 Enhanced GitHub Actions Workflow
-#### 4.2 GitOps with ArgoCD
-
-### Phase 5: Infrastructure as Code (IaC)
-#### 5.1 Terraform for AWS
-#### 5.2 Terraform for GCP
+### 4. Load Image into Minikube (Alternative to Docker Hub pull)
+```bash
+minikube image build -t salehktk005/simple-node-app:v1 .
+# OR
+minikube image load salehktk005/simple-node-app:v1
+```
